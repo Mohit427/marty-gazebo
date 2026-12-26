@@ -1,0 +1,5 @@
+# PID gains for Marty in GAZEBO. Never copy them to the real robot.
+# His Stonefish gains shake him here: Gazebo's Marty is about 15 times easier to turn,
+# and his motors need 0.2 s to react, so strong gains always correct too late.
+heave: {kp: 100.0, ki: 10.0, kd: 60.0, ko: -5.2}     # % thrust per metre
+yaw: {kp: 0.2, ki: 0.0, kd: 0.2, ko: 0.0}            # % thrust per degree
