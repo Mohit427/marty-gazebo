@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """find_colour.py: where is a colour in Marty's front camera?
 
-    python3 ~/AUV/marty-gazebo/vision/find_colour.py --colour yellow
+    python3 ~/marty-gazebo/vision/find_colour.py --colour yellow
 
 It publishes /vision/target (geometry_msgs/PointStamped) for every picture:
     point.x  degrees to the right (negative = left)

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""run_watchman.py: your watchman mission, unchanged, with Gazebo's PID gains.
+"""run_watchman.py: the watchman mission with Gazebo's PID gains.
 
-    python3 ~/AUV/marty-gazebo/missions/run_watchman.py
+    python3 missions/run_watchman.py
 
-It loads ~/AUV/my_missions/watchman_mission.py and swaps only the gains it sends to pecka.
-Another folder or gains file: run_watchman.py --missions FOLDER --gains FILE
+It loads watchman_mission.py from this folder and swaps only the gains it sends to pecka.
+To use a copy from somewhere else, or other gains:
+    python3 missions/run_watchman.py --missions FOLDER --gains FILE
 """
 import argparse
 import sys
@@ -14,7 +15,7 @@ import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser()
-ap.add_argument("--missions", default="~/AUV/my_missions")
+ap.add_argument("--missions", default=str(REPO / "missions"))
 ap.add_argument("--gains", default=str(REPO / "config" / "gains.yaml"))
 args = ap.parse_args()
 sys.path.insert(0, str(Path(args.missions).expanduser()))

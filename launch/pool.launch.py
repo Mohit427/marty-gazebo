@@ -1,9 +1,9 @@
 """One command: Gazebo (Marty in the SAUVC pool) + the bridges + pecka_tvmc.
 
-    source ~/sim/env.sh
-    ros2 launch ~/AUV/marty-gazebo/launch/pool.launch.py                  # window + cameras
-    ros2 launch ~/AUV/marty-gazebo/launch/pool.launch.py gui:=false       # no window
-    ros2 launch ~/AUV/marty-gazebo/launch/pool.launch.py gui:=false nvidia:=false cameras:=front    # light mode, no NVIDIA
+    source ~/auv_ws/install/setup.bash
+    ros2 launch ~/marty-gazebo/launch/pool.launch.py                  # window + cameras
+    ros2 launch ~/marty-gazebo/launch/pool.launch.py gui:=false       # no window
+    ros2 launch ~/marty-gazebo/launch/pool.launch.py gui:=false nvidia:=false cameras:=front    # light mode, no NVIDIA
 
   gui      true | false   the Gazebo window                          (default true)
   cameras  both | front | none   which camera pictures to send to ROS (default both)

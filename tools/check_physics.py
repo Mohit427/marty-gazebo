@@ -2,7 +2,7 @@
 """check_physics.py: does Gazebo's Marty weigh, sink and turn as his numbers say?
 
 Start this FIRST, then in another terminal:
-    ros2 launch ~/AUV/marty-gazebo/launch/pool.launch.py gui:=false cameras:=none pecka:=false
+    ros2 launch ~/marty-gazebo/launch/pool.launch.py gui:=false cameras:=none pecka:=false
 
 It pushes Marty with known forces, then finds the mass that best explains how he moved.
 """
