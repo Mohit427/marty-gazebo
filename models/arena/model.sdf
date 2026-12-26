@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!-- The SAUVC pool. Positions come from Stonefish's new_auv.scn and main_arena.scn.
+     Stonefish uses north, east, down. Gazebo uses east, north, up. So (x, y, z) became (y, x, -z). -->
+<sdf version="1.9">
+  <model name="arena">
+    <static>true</static>
+    <link name="pool">
+      <collision name="floor_hit"><pose>0 0 -2 0 0 0</pose><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry></collision>
+      <visual name="floor"><pose>0 0 -2 0 0 0</pose><geometry><mesh><uri>model://arena/meshes/floor.obj</uri></mesh></geometry>
+        <material><diffuse>1 1 1 1</diffuse><ambient>1 1 1 1</ambient>
+          <pbr><metal><albedo_map>model://arena/textures/dirty_tiles.jpg</albedo_map><roughness>0.9</roughness><metalness>0</metalness></metal></pbr></material></visual>
+      <visual name="water"><cast_shadows>false</cast_shadows><transparency>0.7</transparency>
+        <geometry><box><size>60 60 0.002</size></box></geometry><material><ambient>0.1 0.5 0.7 1</ambient><diffuse>0.1 0.5 0.7 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <!-- gate and tubs can be swum through, as in Stonefish -->
+      <visual name="gate"><pose>-0.5 -12 -2 0 0 -1.57080</pose><geometry><mesh><uri>model://arena/meshes/task_gate.obj</uri></mesh></geometry><material><ambient>0.95 0.8 0.05 1</ambient><diffuse>0.95 0.8 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="start_area"><pose>12.5 0 0.1 -1.57080 0 0</pose><geometry><mesh><uri>model://arena/meshes/starting_area.obj</uri></mesh></geometry><material><ambient>0.95 0.8 0.05 1</ambient><diffuse>0.95 0.8 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="tub_1"><pose>-11.5 2.5 -1.7 0 0 -1.57080</pose><geometry><mesh><uri>model://arena/meshes/tub.obj</uri></mesh></geometry><material><ambient>0.85 0.08 0.05 1</ambient><diffuse>0.85 0.08 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="tub_2"><pose>-11.5 0 -1.7 0 0 -1.57080</pose><geometry><mesh><uri>model://arena/meshes/tub.obj</uri></mesh></geometry><material><ambient>0.85 0.08 0.05 1</ambient><diffuse>0.85 0.08 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="tub_3"><pose>-11.5 -2.5 -1.7 0 0 -1.57080</pose><geometry><mesh><uri>model://arena/meshes/tub.obj</uri></mesh></geometry><material><ambient>0.85 0.08 0.05 1</ambient><diffuse>0.85 0.08 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="tub_4"><pose>-11.5 -5 -1.7 0 0 -1.57080</pose><geometry><mesh><uri>model://arena/meshes/tub.obj</uri></mesh></geometry><material><ambient>0.05 0.15 0.8 1</ambient><diffuse>0.05 0.15 0.8 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <visual name="orange_flare"><pose>5 -8 -1.25 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>1.5</length></cylinder></geometry><material><ambient>1 0.4 0 1</ambient><diffuse>1 0.4 0 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="orange_flare_hit"><pose>5 -8 -1.25 0 0 0</pose><geometry><cylinder><radius>0.075</radius><length>1.5</length></cylinder></geometry></collision>
+      <visual name="red_flare"><pose>-4 -12 -1.25 0 0 0</pose><geometry><cylinder><radius>0.0375</radius><length>1.5</length></cylinder></geometry><material><ambient>0.85 0.08 0.05 1</ambient><diffuse>0.85 0.08 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="red_flare_hit"><pose>-4 -12 -1.25 0 0 0</pose><geometry><cylinder><radius>0.0375</radius><length>1.5</length></cylinder></geometry></collision>
+      <visual name="blue_flare"><pose>-10 7 -1.25 0 0 0</pose><geometry><cylinder><radius>0.0375</radius><length>1.5</length></cylinder></geometry><material><ambient>0.05 0.15 0.8 1</ambient><diffuse>0.05 0.15 0.8 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="blue_flare_hit"><pose>-10 7 -1.25 0 0 0</pose><geometry><cylinder><radius>0.0375</radius><length>1.5</length></cylinder></geometry></collision>
+      <visual name="yellow_flare"><pose>-6 20 -1.25 0 0 0</pose><geometry><cylinder><radius>0.0375</radius><length>1.5</length></cylinder></geometry><material><ambient>0.95 0.8 0.05 1</ambient><diffuse>0.95 0.8 0.05 1</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual>
+      <collision name="yellow_flare_hit"><pose>-6 20 -1.25 0 0 0</pose><geometry><cylinder><radius>0.0375</radius><length>1.5</length></cylinder></geometry></collision>
+    </link>
+  </model>
+</sdf>
