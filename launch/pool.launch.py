@@ -8,6 +8,7 @@
   gui      true | false   the Gazebo window                          (default true)
   cameras  both | front | none   which camera pictures to send to ROS (default both)
   nvidia   true | false   false = draw on the CPU, for PCs without NVIDIA    (default true)
+  water    clear | murky | none   how the water looks to the front camera     (default clear)
   pecka    true | false   start pecka_tvmc as well                   (default true)
 
 Then start a mission in another terminal.
@@ -30,7 +31,8 @@ MOTORS = ["lb", "lf", "rb", "rf", "tl", "tr", "tb"]
 
 
 def generate_launch_description():
-    gui, cameras, nvidia, pecka = (LaunchConfiguration(n) for n in ("gui", "cameras", "nvidia", "pecka"))
+    gui, cameras, nvidia, pecka, water = (
+        LaunchConfiguration(n) for n in ("gui", "cameras", "nvidia", "pecka", "water"))
     use_cpu = UnlessCondition(nvidia)
     models = str(REPO / "models") + ":" + os.environ.get("IGN_GAZEBO_RESOURCE_PATH", "")
 
@@ -45,16 +47,17 @@ def generate_launch_description():
                    "/marty/imu@sensor_msgs/msg/Imu[ignition.msgs.IMU",
                    "/marty/truth@nav_msgs/msg/Odometry[ignition.msgs.Odometry",
                    *[f"/model/marty/joint/{m}/cmd_thrust@std_msgs/msg/Float64]ignition.msgs.Double" for m in MOTORS]])
-    # Gazebo only draws a camera when somebody listens, so without this node the cameras cost nothing
-    def camera_bridge(name, ros_topic, wanted):
-        """One bridge per camera, started only when `cameras` is one of the wanted words."""
-        return Node(
-            package="ros_gz_bridge", executable="parameter_bridge", name=f"{name}_camera_bridge", output="screen",
-            condition=IfCondition(PythonExpression(["'", cameras, f"' in {wanted}"])),
-            arguments=[f"/marty/{name}/image@sensor_msgs/msg/Image[ignition.msgs.Image",
-                       f"/marty/{name}/camera_info@sensor_msgs/msg/CameraInfo[ignition.msgs.CameraInfo"],
-            remappings=[(f"/marty/{name}/image", f"{ros_topic}/image_raw"),
-                        (f"/marty/{name}/camera_info", f"{ros_topic}/camera_info")])
+    # Gazebo only draws a camera when somebody listens, so without these nodes the cameras cost nothing
+    def camera_bridge(name, condition, topics, remaps):
+        return Node(package="ros_gz_bridge", executable="parameter_bridge", name=name, output="screen",
+                    condition=IfCondition(PythonExpression(condition)),
+                    arguments=[f"{t}@sensor_msgs/msg/{kind}[ignition.msgs.{kind}" for t, kind in topics.items()],
+                    remappings=list(remaps.items()))
+
+    front_on = ["'", cameras, "' != 'none' and '", water, "' "]
+    front, info = {"/marty/front/image": "Image"}, {"/marty/front/camera_info": "CameraInfo"}
+    info_name = {"/marty/front/camera_info": "/oak/rgb/camera_info"}
+    down = "/emulation/camera/down"
 
     def ask_window(service, kind, text):
         return ExecuteProcess(cmd=["ign", "service", "-s", service, "--reqtype", f"ignition.msgs.{kind}", "--reptype",
@@ -65,14 +68,24 @@ def generate_launch_description():
         DeclareLaunchArgument("cameras", default_value="both", choices=["both", "front", "none"]),
         DeclareLaunchArgument("nvidia", default_value="true"),
         DeclareLaunchArgument("pecka", default_value="true"),
+        DeclareLaunchArgument("water", default_value="clear", choices=["clear", "murky", "none"]),
         SetEnvironmentVariable("IGN_GAZEBO_RESOURCE_PATH", models),
         SetEnvironmentVariable("LIBGL_ALWAYS_SOFTWARE", "1", condition=use_cpu),
         SetEnvironmentVariable("__GLX_VENDOR_LIBRARY_NAME", "mesa", condition=use_cpu),
         gazebo(["--gui-config", str(REPO / "config" / "gui.config")], IfCondition(gui)),
         gazebo(["-s"], UnlessCondition(gui)),
         data_bridge,
-        camera_bridge("front", "/oak/rgb", ["both", "front"]),
-        camera_bridge("down", "/emulation/camera/down", ["both"]),
+        # Front camera: straight to ROS without water, or colour + distance through the water filter
+        camera_bridge("front_camera_bridge", front_on + ["== 'none'"], {**front, **info},
+                      {"/marty/front/image": "/oak/rgb/image_raw", **info_name}),
+        camera_bridge("front_camera_bridge", front_on + ["!= 'none'"],
+                      {**front, "/marty/front/depth_image": "Image", **info}, info_name),
+        ExecuteProcess(cmd=["python3", str(REPO / "vision" / "water_filter.py"), "--ros-args", "-p", ["water:=", water]],
+                       name="water_filter", output="screen",
+                       condition=IfCondition(PythonExpression(front_on + ["!= 'none'"]))),
+        camera_bridge("down_camera_bridge", ["'", cameras, "' == 'both'"],
+                      {"/marty/down/image": "Image", "/marty/down/camera_info": "CameraInfo"},
+                      {"/marty/down/image": f"{down}/image_raw", "/marty/down/camera_info": f"{down}/camera_info"}),
         ExecuteProcess(cmd=["python3", str(REPO / "bridge" / "gz_bridge.py"), "--ros-args",
                             "--params-file", str(REPO / "config" / "bridge.yaml")], name="gz_bridge", output="screen"),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(

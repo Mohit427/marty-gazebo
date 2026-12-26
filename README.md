@@ -31,9 +31,17 @@ python3 ~/AUV/marty-gazebo/missions/run_watchman.py
 | `gui:=` | `true`, `false` | show the Gazebo window |
 | `cameras:=` | `both`, `front`, `none` | which camera pictures to send to ROS |
 | `nvidia:=` | `true`, `false` | `false` draws on the CPU |
+| `water:=` | `clear`, `murky`, `none` | how the water looks to the front camera |
 | `pecka:=` | `true`, `false` | start pecka_tvmc too |
 
 Light mode, for a PC without NVIDIA: `gui:=false nvidia:=false cameras:=front`
+
+See the camera with and without water, and change the water while it runs:
+
+```bash
+python3 ~/AUV/marty-gazebo/vision/show_cameras.py
+ros2 param set /water_filter water murky
+```
 
 ## How the data flows
 
@@ -41,7 +49,8 @@ Light mode, for a PC without NVIDIA: `gui:=false nvidia:=false cameras:=front`
 mission -> pecka_tvmc -> /pecka_tvmc/thrust_raw -> gz_bridge -> 7 motor topics -> Gazebo
 mission <- pecka_tvmc <- /imu/data, /sensors/depth <- gz_bridge <- IMU and position <- Gazebo
 referee <- /diagnostics/hull_back <- gz_bridge <- exact position <- Gazebo
-vision  <- /oak/rgb/image_raw, /emulation/camera/down/image_raw <- Gazebo cameras
+vision  <- /oak/rgb/image_raw <- water_filter <- colour and distance <- Gazebo front camera
+vision  <- /emulation/camera/down/image_raw <- Gazebo down camera (no water effect)
 ```
 
 ## Files
@@ -59,6 +68,9 @@ vision  <- /oak/rgb/image_raw, /emulation/camera/down/image_raw <- Gazebo camera
 | `tools/weigh_marty.py` | works those numbers out from the 3D parts |
 | `tools/make_model.py` | turns the numbers into `model.sdf` |
 | `tools/check_physics.py` | pushes Marty and checks how he moves |
+| `vision/water_filter.py` | adds colour fade, haze, blur and grain to the front camera |
+| `config/water.yaml` | the clear and murky settings |
+| `vision/show_cameras.py` | a window with both views |
 | `vision/find_colour.py` | finds a colour and publishes `/vision/target` |
 | `missions/run_watchman.py` | runs the watchman mission with Gazebo's gains |
 
@@ -78,8 +90,9 @@ and start Gazebo again. Running `weigh_marty.py` again overwrites your edits.
 |---|---|
 | Physics check | 5 of 5 |
 | Watchman mission, 6 runs | 7 of 8 checks passed every time; "came home within 1 m" passed 4 of 6 (0.88 to 1.08 m) |
-| Window, both cameras and mission | 26 and 22 pictures a second, normal speed |
-| Light mode and mission | 29 pictures a second, 0.97x speed |
+| Window, both cameras and mission, no water | 26 and 22 pictures a second, normal speed |
+| Front camera with water | 27 pictures a second; 24 in light mode, at 0.95x speed |
+| Light mode and mission, no water | 29 pictures a second, 0.97x speed |
 
 ## Known limits
 
@@ -87,7 +100,8 @@ and start Gazebo again. Running `weigh_marty.py` again overwrites your edits.
   while swimming, and an independent calculation shows the same bobbing only when that sign is flipped.
   The real Marty may lift his nose more at speed than this one.
 - **Added mass must stay below his own mass** (18.4 kg), or Fortress goes unstable.
-- **No underwater look.** Colours do not fade with distance, so do not train YOLO on these pictures alone.
+- **The water settings are guesses.** Match `config/water.yaml` to photos of the real pool before training YOLO.
+  Only the front camera has water. The Gazebo window and the down camera do not.
 - **No DVL or sonar.**
 - **Light mode was tested on the CPU of one PC**, not on a laptop with Intel or AMD graphics.
 - Pecka and the missions use the PC's clock. If the simulation runs slower than 1.0x, their timing is off.
