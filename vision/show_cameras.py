@@ -27,14 +27,18 @@ def main():
     title = "Marty's front camera"
     cv2.namedWindow(title, cv2.WINDOW_NORMAL)
     cv2.resizeWindow(title, 1280, 360)
+    appeared = False              # a new window takes a moment to show up
     try:
         while rclpy.ok():
             rclpy.spin_once(node, timeout_sec=0.03)
             both = np.hstack([cv2.putText(latest[t].copy(), name, (12, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.7,
                                           (255, 255, 255), 2) for t, name in VIEWS.items()])
             cv2.imshow(title, both)
-            if cv2.waitKey(1) == ord("q") or cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+            key = cv2.waitKey(1)
+            visible = cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) >= 1
+            if key == ord("q") or (appeared and not visible):       # q, or the window was closed
                 break
+            appeared = appeared or visible
     except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
         pass
 
