@@ -1,0 +1,246 @@
+# Written by tools/weigh_marty.py. Axes: x forward, y left, z up. SI units.
+mass: 18.4488
+volume: 0.0174876
+water_density: 1025.0
+cog: [0.0181, 0.0, 0.0015]
+cob: [0.0259, 0.0, 0.0431]
+inertia: [0.7795, 0.8864, 0.9882]
+inertia_cross: [0.0, -0.1105, -0.0001]
+silhouette_m2: [0.1041, 0.2289, 0.2062]
+drag: [53.37, 117.3, 105.69]
+turn_drag: [0.711, 0.934, 1.216]
+added_mass: [8.6, 15.68, 15.68]
+added_inertia: [0.39, 0.443, 0.494]
+size:
+- [-0.3382, -0.237, -0.1886]
+- [0.3512, 0.237, 0.2464]
+thrusters:
+  lb:
+    xyz: [-0.259859, -0.159142, -0.037015]
+    push: [-0.7071, 0.7071, 0.0]
+  lf:
+    xyz: [0.272858, -0.159142, -0.037015]
+    push: [-0.7071, -0.7071, 0.0]
+  rb:
+    xyz: [-0.259859, 0.159142, -0.037015]
+    push: [-0.7071, -0.7071, 0.0]
+  rf:
+    xyz: [0.272858, 0.159142, -0.037015]
+    push: [-0.7071, 0.7071, 0.0]
+  tl:
+    xyz: [0.142436, -0.176579, 0.162222]
+    push: [0.0, 0.0, -1.0]
+  tr:
+    xyz: [0.142436, 0.176579, 0.162222]
+    push: [0.0, 0.0, -1.0]
+  tb:
+    xyz: [-0.272689, 0.0, 0.162222]
+    push: [0.0, 0.0, -1.0]
+parts:
+- name: 4-hull-holder_visual_4-hull-holder
+  mesh: 4-hull-holder_visual_4-hull-holder.obj
+  scale: 1.0
+  mass: 0.7931
+  volume_cm3: 292.6
+  low: [-0.1905, -0.225, -0.1756]
+  high: [0.0258, 0.225, -0.0428]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: 4-hull-support_visual_4-hull-support
+  mesh: 4-hull-support_visual_4-hull-support.obj
+  scale: 1.0
+  mass: 0.2691
+  volume_cm3: 215.3
+  low: [-0.1905, -0.0575, -0.1716]
+  high: [0.0258, 0.0575, -0.1035]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: 4-hull_visual_4-hull
+  mesh: 4-hull_visual_4-hull.obj
+  scale: 1.0
+  mass: 2.1522
+  volume_cm3: 2917.2
+  low: [-0.2242, -0.0558, -0.1594]
+  high: [0.0758, 0.0558, -0.0477]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: 6-hull-holder_visual_6-hull-holder
+  mesh: 6-hull-holder_visual_6-hull-holder.obj
+  scale: 1.0
+  mass: 0.9584
+  volume_cm3: 353.6
+  low: [0.0207, -0.225, 0.0262]
+  high: [0.2347, 0.225, 0.2414]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: 6-hull_visual_6-hull
+  mesh: 6-hull_visual_6-hull.obj
+  scale: 1.0
+  mass: 4.1612
+  volume_cm3: 6501.9
+  low: [-0.0203, -0.0827, 0.0317]
+  high: [0.2847, 0.0827, 0.1961]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: back-weights_visual_back-weights
+  mesh: back-weights_visual_back-weights.obj
+  scale: 1.0
+  mass: 1.9323
+  volume_cm3: 246.1
+  low: [-0.1905, -0.221, -0.1716]
+  high: [-0.1045, 0.221, -0.1516]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: float_visual_float
+  mesh: float_visual_float.obj
+  scale: 1.0
+  mass: 0.024
+  volume_cm3: 999.8
+  low: [-0.2203, -0.1884, 0.1438]
+  high: [-0.166, 0.1884, 0.2038]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: front-weights_visual_front-weights
+  mesh: front-weights_visual_front-weights.obj
+  scale: 1.0
+  mass: 0.9944
+  volume_cm3: 56.7
+  low: [0.1478, -0.221, -0.1716]
+  high: [0.2035, 0.221, -0.1616]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: hullrack_visual_hullrack
+  mesh: hullrack_visual_hullrack.obj
+  scale: 1.0
+  mass: 0.2294
+  volume_cm3: 84.6
+  low: [0.1635, -0.225, -0.1756]
+  high: [0.2035, 0.225, -0.1286]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: lb-thruster-mount_visual_lb-thruster-mount
+  mesh: lb-thruster-mount_visual_lb-thruster-mount.obj
+  scale: 1.0
+  mass: 0.0447
+  volume_cm3: 16.5
+  low: [-0.2735, -0.225, 0.0114]
+  high: [-0.2335, -0.15, 0.0514]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: lb-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [-0.3207, -0.2062, -0.0925]
+  high: [-0.2128, -0.0983, 0.0174]
+  xyz: [-0.259859, -0.159142, -0.037015]
+  rpy: [3.141593, 0.0, 2.356199]
+- name: left-frame_visual_left-frame
+  mesh: left-frame_visual_left-frame.obj
+  scale: 1.0
+  mass: 2.136
+  volume_cm3: 2202.0
+  low: [-0.3382, -0.237, -0.1886]
+  high: [0.3512, -0.225, 0.2464]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: lf-thruster-mount_visual_lf-thruster-mount
+  mesh: lf-thruster-mount_visual_lf-thruster-mount.obj
+  scale: 1.0
+  mass: 0.0447
+  volume_cm3: 16.5
+  low: [0.2465, -0.225, 0.0114]
+  high: [0.2865, -0.15, 0.0514]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: lf-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [0.212, -0.22, -0.0925]
+  high: [0.3199, -0.1121, 0.0174]
+  xyz: [0.272858, -0.159142, -0.037015]
+  rpy: [3.141593, 0.0, -2.356194]
+- name: pitchrack_visual_pitchrack
+  mesh: pitchrack_visual_pitchrack.obj
+  scale: 1.0
+  mass: 0.2637
+  volume_cm3: 97.3
+  low: [-0.2703, -0.225, 0.1514]
+  high: [-0.1803, 0.225, 0.1914]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: rb-thruster-mount_visual_rb-thruster-mount
+  mesh: rb-thruster-mount_visual_rb-thruster-mount.obj
+  scale: 1.0
+  mass: 0.0447
+  volume_cm3: 16.5
+  low: [-0.2735, 0.15, 0.0114]
+  high: [-0.2335, 0.225, 0.0514]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: rb-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [-0.3207, 0.0983, -0.0925]
+  high: [-0.2128, 0.2062, 0.0174]
+  xyz: [-0.259859, 0.159142, -0.037015]
+  rpy: [3.141593, 0.0, -2.356194]
+- name: rf-thruster-mount_visual_rf-thruster-mount
+  mesh: rf-thruster-mount_visual_rf-thruster-mount.obj
+  scale: 1.0
+  mass: 0.0447
+  volume_cm3: 16.5
+  low: [0.2465, 0.15, 0.0114]
+  high: [0.2865, 0.225, 0.0517]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: rf-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [0.212, 0.1121, -0.0925]
+  high: [0.3199, 0.22, 0.0174]
+  xyz: [0.272858, 0.159142, -0.037015]
+  rpy: [3.141593, 0.0, 2.356199]
+- name: right-frame_visual_right-frame
+  mesh: right-frame_visual_right-frame.obj
+  scale: 1.0
+  mass: 2.136
+  volume_cm3: 2202.0
+  low: [-0.3382, 0.225, -0.1886]
+  high: [0.3512, 0.237, 0.2464]
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [3.141593, 0.0, -1.570796]
+- name: tl-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [0.0879, -0.231, 0.1282]
+  high: [0.197, -0.1211, 0.2085]
+  xyz: [0.142436, -0.176579, 0.162222]
+  rpy: [0.0, 1.570793, 1.570796]
+- name: tr-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [0.0879, 0.1222, 0.1282]
+  high: [0.197, 0.2321, 0.2085]
+  xyz: [0.142436, 0.176579, 0.162222]
+  rpy: [0.0, 1.570793, 1.570796]
+- name: tb-thruster-case
+  mesh: rose_thruster_small.obj
+  scale: 0.5
+  mass: 0.3172
+  volume_cm3: 178.9
+  low: [-0.3273, -0.0544, 0.1282]
+  high: [-0.2181, 0.0555, 0.2085]
+  xyz: [-0.272689, 0.0, 0.162222]
+  rpy: [0.0, 1.570793, 1.570796]

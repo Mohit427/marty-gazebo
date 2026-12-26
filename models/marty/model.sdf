@@ -1,0 +1,292 @@
+<?xml version="1.0"?>
+<!-- Written by tools/make_model.py. Do not edit by hand. Axes: x forward, y left, z up. -->
+<sdf version="1.9">
+  <model name="marty">
+    <link name="base_link">
+      <inertial>
+        <pose>0.0181 0 0.0015 0 0 0</pose>
+        <mass>18.3788</mass>
+        <inertia><ixx>0.7795</ixx><iyy>0.8864</iyy><izz>0.9882</izz><ixy>0.0</ixy><ixz>-0.1105</ixz><iyz>-0.0001</iyz></inertia>
+      </inertial>
+      <visual name="4-hull-holder_visual_4-hull-holder">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/4-hull-holder_visual_4-hull-holder.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="4-hull-support_visual_4-hull-support">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/4-hull-support_visual_4-hull-support.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="4-hull_visual_4-hull">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/4-hull_visual_4-hull.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.75 0.85 0.9 1</ambient><diffuse>0.75 0.85 0.9 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="6-hull-holder_visual_6-hull-holder">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/6-hull-holder_visual_6-hull-holder.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="6-hull_visual_6-hull">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/6-hull_visual_6-hull.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.75 0.85 0.9 1</ambient><diffuse>0.75 0.85 0.9 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="back-weights_visual_back-weights">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/back-weights_visual_back-weights.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.6 0.6 0.62 1</ambient><diffuse>0.6 0.6 0.62 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="float_visual_float">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/float_visual_float.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.95 0.75 0.1 1</ambient><diffuse>0.95 0.75 0.1 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="front-weights_visual_front-weights">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/front-weights_visual_front-weights.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.6 0.6 0.62 1</ambient><diffuse>0.6 0.6 0.62 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="hullrack_visual_hullrack">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/hullrack_visual_hullrack.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="lb-thruster-mount_visual_lb-thruster-mount">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/lb-thruster-mount_visual_lb-thruster-mount.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="lb-thruster-case">
+        <pose>-0.259859 -0.159142 -0.037015 3.14159 0 2.3562</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="left-frame_visual_left-frame">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/left-frame_visual_left-frame.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.12 0.12 0.14 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="lf-thruster-mount_visual_lf-thruster-mount">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/lf-thruster-mount_visual_lf-thruster-mount.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="lf-thruster-case">
+        <pose>0.272858 -0.159142 -0.037015 3.14159 0 -2.35619</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="pitchrack_visual_pitchrack">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/pitchrack_visual_pitchrack.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="rb-thruster-mount_visual_rb-thruster-mount">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/rb-thruster-mount_visual_rb-thruster-mount.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="rb-thruster-case">
+        <pose>-0.259859 0.159142 -0.037015 3.14159 0 -2.35619</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="rf-thruster-mount_visual_rf-thruster-mount">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/rf-thruster-mount_visual_rf-thruster-mount.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.45 0.45 0.48 1</ambient><diffuse>0.45 0.45 0.48 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="rf-thruster-case">
+        <pose>0.272858 0.159142 -0.037015 3.14159 0 2.3562</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="right-frame_visual_right-frame">
+        <pose>0 0 0 3.14159 0 -1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/right-frame_visual_right-frame.obj</uri><scale>1 1 1</scale></mesh></geometry>
+        <material><ambient>0.12 0.12 0.14 1</ambient><diffuse>0.12 0.12 0.14 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="tl-thruster-case">
+        <pose>0.142436 -0.176579 0.162222 0 1.57079 1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="tr-thruster-case">
+        <pose>0.142436 0.176579 0.162222 0 1.57079 1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <visual name="tb-thruster-case">
+        <pose>-0.272689 0 0.162222 0 1.57079 1.5708</pose>
+        <geometry><mesh><uri>model://marty/meshes/rose_thruster_small.obj</uri><scale>0.5 0.5 0.5</scale></mesh></geometry>
+        <material><ambient>0.05 0.05 0.06 1</ambient><diffuse>0.05 0.05 0.06 1</diffuse><specular>0.2 0.2 0.2 1</specular></material>
+      </visual>
+      <collision name="left_plate"><pose>0.0065 0.231 0.0289 0 0 0</pose><geometry><box><size>0.6894 0.012 0.435</size></box></geometry></collision>
+      <collision name="right_plate"><pose>0.0065 -0.231 0.0289 0 0 0</pose><geometry><box><size>0.6894 0.012 0.435</size></box></geometry></collision>
+      <collision name="hulls"><pose>0.039469 0 0.0530319 0 0 0</pose><geometry><box><size>0.3 0.17 0.20177</size></box></geometry></collision>
+      <sensor name="imu" type="imu">
+        <pose>0.132237 0 0.11391 0 0 0</pose>
+        <topic>/marty/imu</topic>
+        <update_rate>20</update_rate>
+        <always_on>1</always_on>
+        <imu><orientation_reference_frame><localization>ENU</localization></orientation_reference_frame></imu>
+      </sensor>
+      <sensor name="front_camera" type="camera">
+        <pose>0.272858 0 0 0 0 0</pose>
+        <topic>/marty/front/image</topic>
+        <update_rate>30</update_rate>
+        <always_on>1</always_on>
+        <camera>
+          <horizontal_fov>1.24617</horizontal_fov>
+          <image><width>640</width><height>360</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>60</far></clip>
+        </camera>
+      </sensor>
+      <sensor name="down_camera" type="camera">
+        <pose>-0.075 0 -0.05 0 1.570796 0</pose>
+        <topic>/marty/down/image</topic>
+        <update_rate>30</update_rate>
+        <always_on>1</always_on>
+        <camera>
+          <horizontal_fov>1.06884</horizontal_fov>
+          <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>60</far></clip>
+        </camera>
+      </sensor>
+    </link>
+    <link name="lb_prop">
+      <pose>-0.259859 -0.159142 -0.037015 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="lb" type="revolute">
+      <parent>base_link</parent><child>lb_prop</child>
+      <axis><xyz>-0.7071 0.7071 0</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>lb</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <link name="lf_prop">
+      <pose>0.272858 -0.159142 -0.037015 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="lf" type="revolute">
+      <parent>base_link</parent><child>lf_prop</child>
+      <axis><xyz>-0.7071 -0.7071 0</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>lf</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <link name="rb_prop">
+      <pose>-0.259859 0.159142 -0.037015 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="rb" type="revolute">
+      <parent>base_link</parent><child>rb_prop</child>
+      <axis><xyz>-0.7071 -0.7071 0</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>rb</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <link name="rf_prop">
+      <pose>0.272858 0.159142 -0.037015 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="rf" type="revolute">
+      <parent>base_link</parent><child>rf_prop</child>
+      <axis><xyz>-0.7071 0.7071 0</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>rf</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <link name="tl_prop">
+      <pose>0.142436 -0.176579 0.162222 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="tl" type="revolute">
+      <parent>base_link</parent><child>tl_prop</child>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>tl</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <link name="tr_prop">
+      <pose>0.142436 0.176579 0.162222 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="tr" type="revolute">
+      <parent>base_link</parent><child>tr_prop</child>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>tr</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <link name="tb_prop">
+      <pose>-0.272689 0 0.162222 0 0 0</pose>
+      <inertial><mass>0.01</mass><inertia><ixx>1e-4</ixx><iyy>1e-4</iyy><izz>1e-4</izz></inertia></inertial>
+    </link>
+    <joint name="tb" type="revolute">
+      <parent>base_link</parent><child>tb_prop</child>
+      <axis><xyz>0 0 -1</xyz><limit><lower>-1e12</lower><upper>1e12</upper><effort>1e6</effort></limit></axis>
+    </joint>
+    <plugin filename="ignition-gazebo-thruster-system" name="ignition::gazebo::systems::Thruster">
+      <namespace>marty</namespace>
+      <joint_name>tb</joint_name>
+      <fluid_density>1025.0</fluid_density>
+      <propeller_diameter>0.076</propeller_diameter>
+      <thrust_coefficient>0.88</thrust_coefficient>
+      <velocity_control>true</velocity_control>
+    </plugin>
+    <!-- Drag and added mass. Negative, because they push back.
+         Coriolis is off on purpose: Gazebo 6.18 seems to apply it with the wrong sign, which made
+         Marty's nose bob more and more while swimming. See "Known limits" in the README. -->
+    <plugin filename="ignition-gazebo-hydrodynamics-system" name="ignition::gazebo::systems::Hydrodynamics">
+      <link_name>base_link</link_name>
+      <water_density>1025.0</water_density>
+      <disable_coriolis>true</disable_coriolis>
+      <xDotU>-8.6</xDotU><yDotV>-15.68</yDotV><zDotW>-15.68</zDotW>
+      <kDotP>-0.39</kDotP><mDotQ>-0.443</mDotQ><nDotR>-0.494</nDotR>
+      <xUabsU>-53.37</xUabsU><yVabsV>-117.3</yVabsV><zWabsW>-105.69</zWabsW>
+      <kPabsP>-0.711</kPabsP><mQabsQ>-0.934</mQabsQ><nRabsR>-1.216</nRabsR>
+    </plugin>
+    <!-- The exact position, for the referee and the depth sensor -->
+    <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+      <odom_topic>/marty/truth</odom_topic>
+      <odom_publish_frequency>20</odom_publish_frequency>
+      <dimensions>3</dimensions>
+    </plugin>
+  </model>
+</sdf>
