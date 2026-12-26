@@ -1,7 +1,0 @@
-# Water looks for vision/water_filter.py. All are STARTING GUESSES: match them to photos of the real pool.
-#   fade:   how strongly 1 m of water removes [red, green, blue]. Bigger = fades sooner.
-#   colour: the colour that far-away water has, [red, green, blue], 0 to 1.
-#   blur:   how soft far things get, 0 = off.
-#   grain:  camera noise, 0 = off.
-clear: {fade: [0.35, 0.08, 0.06], colour: [0.06, 0.42, 0.52], blur: 1.5, grain: 0.010}
-murky: {fade: [0.75, 0.35, 0.40], colour: [0.10, 0.36, 0.33], blur: 4.0, grain: 0.020}

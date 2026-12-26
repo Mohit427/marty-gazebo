@@ -41,9 +41,9 @@ def boxes(n):
             ("right_plate", [middle[0], -side, middle[2]], plate), ("hulls", centre, block)]
 
 
-def camera(name, topic, pose, width, height, fov_deg, kind="camera"):
+def camera(name, topic, pose, width, height, fov_deg):
     return f"""
-      <sensor name="{name}" type="{kind}">
+      <sensor name="{name}" type="camera">
         <pose>{pose}</pose>
         <topic>{topic}</topic>
         <update_rate>30</update_rate>
@@ -103,7 +103,7 @@ def main():
         <update_rate>20</update_rate>
         <always_on>1</always_on>
         <imu><orientation_reference_frame><localization>ENU</localization></orientation_reference_frame></imu>
-      </sensor>{camera('front_camera', '/marty/front', '0.272858 0 0 0 0 0', 640, 360, 71.4, 'rgbd_camera')}{camera('down_camera', '/marty/down/image', f'-0.075 0 -0.05 0 {Q} 0', 1280, 720, 61.24)}
+      </sensor>{camera('front_camera', '/marty/front/image', '0.272858 0 0 0 0 0', 640, 360, 71.4)}{camera('down_camera', '/marty/down/image', f'-0.075 0 -0.05 0 {Q} 0', 1280, 720, 61.24)}
     </link>{props}
     <!-- Drag and added mass. Negative, because they push back.
          Coriolis is off on purpose: Gazebo 6.18 seems to apply it with the wrong sign, which made
